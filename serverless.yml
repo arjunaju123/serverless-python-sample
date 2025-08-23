@@ -1,27 +1,32 @@
+frameworkVersion: '3'
 service: posts
 
 provider:
   name: aws
-  runtime: python2.7
+  runtime: python3.9
   memorySize: 128
 
 package:
-  exclude:
-    - test.py
+  patterns:
+    - '!test.py'
 
 functions:
   listPosts:
     handler: handler.list_posts
+    memorySize: 128
+    timeout: 6
     events:
-      - http:
-          path: posts
+      - httpApi:
+          path: /posts
           method: get
 
   getPost:
     handler: handler.get_post
+    memorySize: 128
+    timeout: 6
     events:
-      - http:
-          path: posts/{id}
+      - httpApi:
+          path: /posts/{id}
           method: get
 
 plugins:
