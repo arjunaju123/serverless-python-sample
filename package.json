@@ -4,7 +4,9 @@
   "description": "A simple serverless python sample",
   "main": "index.js",
   "scripts": {
-    "test": "python test.py"
+    "test": "python test.py",
+    "deploy": "serverless deploy",
+    "offline": "serverless offline"
   },
   "repository": {
     "type": "git",
@@ -23,6 +25,14 @@
   },
   "homepage": "https://github.com/bennybauer/serverless-python-sample#readme",
   "dependencies": {
-    "serverless-python-requirements": "^2.2.1"
+    "serverless-python-requirements": "^6.1.0"
+  },
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-webpack": "^5.13.0",
+    "serverless-offline": "^13.3.0"
+  },
+  "engines": {
+    "node": ">=14.19.0"
   }
 }
