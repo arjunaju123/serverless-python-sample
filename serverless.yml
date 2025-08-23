@@ -1,8 +1,9 @@
+frameworkVersion: 3
 service: posts
 
 provider:
   name: aws
-  runtime: python2.7
+  runtime: python3.9
   memorySize: 128
 
 package:
@@ -13,14 +14,14 @@ functions:
   listPosts:
     handler: handler.list_posts
     events:
-      - http:
+      - httpApi:
           path: posts
           method: get
 
   getPost:
     handler: handler.get_post
     events:
-      - http:
+      - httpApi:
           path: posts/{id}
           method: get
 
