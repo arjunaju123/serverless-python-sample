@@ -1,28 +1,34 @@
 service: posts
 
+frameworkVersion: '3'
+
 provider:
   name: aws
-  runtime: python2.7
+  runtime: python3.9
   memorySize: 128
 
 package:
-  exclude:
-    - test.py
+  patterns:
+    - '!test.py'
 
 functions:
   listPosts:
     handler: handler.list_posts
+    memorySize: 128
+    timeout: 6
     events:
-      - http:
-          path: posts
-          method: get
+      - httpApi:
+          path: /posts
+          method: GET
 
   getPost:
     handler: handler.get_post
+    memorySize: 128
+    timeout: 6
     events:
-      - http:
-          path: posts/{id}
-          method: get
+      - httpApi:
+          path: /posts/{id}
+          method: GET
 
 plugins:
   - serverless-python-requirements
